@@ -20,9 +20,23 @@
             <div class="header-left">
                 <h1 id="headerTitle">Airbnb do Salem</h1>
             </div>
-            <button onclick="toggleLanguage()" id="langToggle">
-                <i class="fa-solid fa-globe"></i> <span id="langLabel">EN</span>
+            <div class="lang-menu" id="langMenu">
+            <button class="lang-trigger" id="langToggle" onclick="toggleLangMenu(event)">
+                <i class="fa-solid fa-globe"></i> <span id="langLabel">PT</span>
+                <i class="fa-solid fa-chevron-down lang-chevron"></i>
             </button>
+            <div class="lang-options" id="langOptions">
+                <button class="lang-option" data-lang="pt" onclick="selectLanguage('pt')">
+                    <span class="lang-flag">🇧🇷</span> <span>Português</span>
+                </button>
+                <button class="lang-option" data-lang="en" onclick="selectLanguage('en')">
+                    <span class="lang-flag">🇺🇸</span> <span>English</span>
+                </button>
+                <button class="lang-option" data-lang="es" onclick="selectLanguage('es')">
+                    <span class="lang-flag">🇪🇸</span> <span>Español</span>
+                </button>
+            </div>
+        </div>
         </div>
     </header>
 

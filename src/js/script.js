@@ -1,6 +1,7 @@
 // ===== VARIÁVEIS GLOBAIS =====
 let currentLang = 'pt';
 let currentTab = 0;
+let currentSubTab = 0; 
 
 // ===== FUNÇÃO DE TRADUÇÃO =====
 function getTranslation(key) {
@@ -32,7 +33,7 @@ function renderTabs() {
     nav.innerHTML = '';
     DATA.tabs.forEach((tab, index) => {
         const btn = document.createElement('button');
-        btn.className = `tab-btn${index === 0 ? ' active' : ''}`;
+        btn.className = `tab-btn${index === currentTab ? ' active' : ''}`; 
         const label = getTranslation(`menu${index}`) || tab.label || tab.id;
         btn.innerHTML = `<i class="fa-solid ${tab.icon}"></i> <span>${label}</span>`;
         btn.onclick = () => switchTab(index);
@@ -40,8 +41,8 @@ function renderTabs() {
     });
 }
 
-// Renderiza painel
-function renderPanel(tabIndex) {
+// Renderiza painel (recebe índice do sub-tab ativo)
+function renderPanel(tabIndex, subIndex = 0) { 
     const container = document.getElementById('contentContainer');
     if (!container) return;
     
@@ -64,7 +65,7 @@ function renderPanel(tabIndex) {
     if (panel.subTabs && panel.subTabs.length > 0) {
         html += `<div class="sub-tabs-nav">`;
         panel.subTabs.forEach((sub, idx) => {
-            const isActive = idx === 0 ? ' active' : '';
+            const isActive = idx === subIndex ? ' active' : ''; 
             const label = getTranslation(sub.key) || sub.label || sub.id;
             html += `
                 <button class="sub-tab-btn${isActive}" onclick="switchSubTab(${tabIndex}, ${idx})">
@@ -81,7 +82,7 @@ function renderPanel(tabIndex) {
     
     if (panel.subTabs && panel.subTabs.length > 0) {
         panel.subTabs.forEach((sub, idx) => {
-            const isActive = idx === 0 ? ' active' : '';
+            const isActive = idx === subIndex ? ' active' : '';
             const subContent = panel.content[sub.id] || [];
             html += `<div class="sub-panel-content${isActive}">`;
             html += `<div class="panel-body panel-scroll">`;
@@ -115,6 +116,9 @@ function renderContent(items) {
             case 'highlight':
                 html += renderHighlight(item);
                 break;
+            case 'transport':             
+                html += renderTransport(item);
+                break;
         }
     });
     return html;
@@ -123,18 +127,24 @@ function renderContent(items) {
 // Renderiza card
 function renderCard(item) {
     let html = `<div class="visual-card">`;
-    
-    if (item.icon) {
-        html += `<span class="card-icon"><i class="fa-solid ${item.icon}"></i></span>`;
-    }
-    
+
     // Título com tradução
     let title = item.title || '';
     if (item.translationKey) {
         title = getTranslation(item.translationKey) || title;
     }
-    html += `<h4>${title}</h4>`;
-    
+
+    if (item.icon) {
+        html += `
+            <div class="card-head">
+                <span class="card-icon"><i class="fa-solid ${item.icon}"></i></span>
+                <h4>${title}</h4>
+            </div>
+        `;
+    } else {
+        html += `<h4>${title}</h4>`;
+    }
+
     // Descrição com tradução
     let description = item.description || '';
     if (item.descKey) {
@@ -207,6 +217,11 @@ function renderCard(item) {
         });
     }
 
+    // WhatsApp dentro do card
+    if (item.whatsapp) {
+        html += renderWhatsApp(item.whatsapp);
+    }
+
     // Botão mapa
     if (item.map) {
         const mapLabel = getTranslation('verNoMapa') || 'Ver no mapa';
@@ -240,12 +255,55 @@ function renderMap(item) {
 
 // Renderiza WhatsApp
 function renderWhatsApp(item) {
-    const fullClass = item.full ? ' btn-whatsapp-full' : '';
     const label = getTranslation(item.labelKey) || item.label || 'WhatsApp';
+
+    let url = item.url || '#';
+    if (item.urls && item.urls[currentLang]) {
+        url = item.urls[currentLang];
+    }
+
     return `
-        <a href="${item.url}" target="_blank" class="btn-whatsapp${fullClass}" id="${item.id || ''}">
+        <a href="${url}" target="_blank" class="btn-whatsapp" id="${item.id || ''}">
             <i class="fa-brands fa-whatsapp"></i> <span>${label}</span>
         </a>
+    `;
+}
+
+// Renderiza bloco de transporte / recomendação
+function renderTransport(item) {
+    const title = getTranslation(item.titleKey) || '';
+    const desc  = getTranslation(item.descKey) || '';
+    const obs   = item.obsKey ? (getTranslation(item.obsKey) || '') : '';
+
+    // Tags (suporta tag única ou array)
+    let tagsHtml = '';
+    if (item.tags) {
+        item.tags.forEach((tag, idx) => {
+            const tagKey = item.tagsKey ? `${item.tagsKey}${idx + 1}` : null;
+            const tagText = tagKey ? (getTranslation(tagKey) || tag) : tag;
+            tagsHtml += `<span class="tag">${tagText}</span>`;
+        });
+    } else if (item.tag) {
+        tagsHtml = `<span class="tag">${getTranslation(item.tagKey) || item.tag}</span>`;
+    }
+
+    return `
+        <div class="transport-card">
+            <div class="transport-head">
+                <span class="transport-icon"><i class="fa-solid ${item.icon || 'fa-car-side'}"></i></span>
+                <div class="transport-titles">
+                    <h4>${title}</h4>
+                </div>
+            </div>
+
+            <p class="transport-desc">${desc}</p>
+
+            ${tagsHtml ? `<div class="transport-tags">${tagsHtml}</div>` : ''}
+
+            ${renderWhatsApp(item.whatsapp)}
+
+            ${obs ? `<p class="transport-obs"><i class="fa-regular fa-circle-check"></i> <span>${obs}</span></p>` : ''}
+        </div>
     `;
 }
 
@@ -264,6 +322,7 @@ function renderHighlight(item) {
 // Switch tab
 function switchTab(index) {
     currentTab = index;
+    currentSubTab = 0; 
     
     // Atualiza botões
     document.querySelectorAll('.tab-btn').forEach((btn, i) => {
@@ -273,12 +332,14 @@ function switchTab(index) {
         }
     });
     
-    renderPanel(index);
+    renderPanel(index, 0);
     updateBackground(index);
 }
 
 // Switch sub-tab
 function switchSubTab(tabIndex, subIndex) {
+    currentSubTab = subIndex; 
+    
     const panel = document.getElementById(`panel-${tabIndex}`);
     if (!panel) return;
     
@@ -306,15 +367,38 @@ function updateBackground(index) {
     });
 }
 
-// ===== TOGGLE IDIOMA =====
-function toggleLanguage() {
-    const langCycle = ['pt', 'en', 'es'];
-    const currentIndex = langCycle.indexOf(currentLang);
-    const nextIndex = (currentIndex + 1) % langCycle.length;
-    const newLang = langCycle[nextIndex];
-    
-    applyTranslations(newLang);
+// ===== MINI MENU DE IDIOMA =====
+function toggleLangMenu(event) {
+    if (event) event.stopPropagation();
+    const menu = document.getElementById('langMenu');
+    if (menu) menu.classList.toggle('open');
 }
+
+function selectLanguage(lang) {
+    if (!translations[lang] || lang === currentLang) {
+        closeLangMenu();
+        return;
+    }
+    applyTranslations(lang);
+    closeLangMenu();
+}
+
+function closeLangMenu() {
+    const menu = document.getElementById('langMenu');
+    if (menu) menu.classList.remove('open');
+}
+
+// Fecha o menu ao clicar fora
+document.addEventListener('click', function(e) {
+    if (!e.target.closest('#langMenu')) {
+        closeLangMenu();
+    }
+});
+
+// Fecha com ESC
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeLangMenu();
+});
 
 // ===== APLICAR TRADUÇÕES =====
 function applyTranslations(lang) {
@@ -325,17 +409,25 @@ function applyTranslations(lang) {
     // Header
     const headerTitle = getTranslation('headerTitle');
     if (headerTitle) document.getElementById('headerTitle').textContent = headerTitle;
-    
-    const langToggle = getTranslation('langToggle');
-    if (langToggle) document.getElementById('langLabel').textContent = langToggle;
+
+    const langLabel = document.getElementById('langLabel');
+    if (langLabel) langLabel.textContent = lang.toUpperCase();
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === lang);
+    });
     
     // Footer
     const footerHint = getTranslation('footerHint');
     if (footerHint) document.getElementById('footerHint').textContent = footerHint;
     
-    // Re-renderiza tudo
     renderTabs();
-    renderPanel(currentTab);
+    renderPanel(currentTab, currentSubTab);
+    updateBackground(currentTab);
+    
+    // Re-aplica scroll no botão ativo
+    const activeTab = document.querySelectorAll('.tab-btn')[currentTab];
+    if (activeTab) activeTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     
     localStorage.setItem('preferredLang', lang);
 }
@@ -366,29 +458,6 @@ function copyPassword(password) {
         alert('Copie manualmente: ' + password);
     });
 }
-
-// ===== CHECKOUT COM PROMPT =====
-document.addEventListener('click', function(e) {
-    const btn = e.target.closest('#checkoutBtn');
-    if (!btn) return;
-    
-    e.preventDefault();
-    const messages = {
-        pt: "Que horas você pretende fazer o check-out? (Ex: 09:30)",
-        en: "What time do you plan to check out? (Ex: 09:30)",
-        es: "¿A qué hora piensas hacer el check-out? (Ej: 09:30)"
-    };
-    const horario = prompt(messages[currentLang] || messages.pt);
-    if (horario) {
-        const msgs = {
-            pt: `Olá! Meu check-out está planejado para às ${horario}. 🔑`,
-            en: `Hello! My check-out is scheduled for ${horario}. 🔑`,
-            es: `¡Hola! Mi check-out está planeado para las ${horario}. 🔑`
-        };
-        const msg = encodeURIComponent(msgs[currentLang] || msgs.pt);
-        window.open(`https://wa.me/5592982308520?text=${msg}`, '_blank');
-    }
-});
 
 // ===== SWIPE GESTURE =====
 let touchstartX = 0;
@@ -439,8 +508,12 @@ function initApp() {
     
     renderBackgrounds();
     renderTabs();
-    renderPanel(0);
+    renderPanel(0, 0);
     applyTranslations(currentLang);
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.classList.toggle('active', opt.dataset.lang === currentLang);
+    });
 }
 
 // Inicia quando o DOM estiver pronto

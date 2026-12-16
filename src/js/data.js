@@ -2,13 +2,13 @@
 const DATA = {
     // Imagens de fundo
     backgrounds: [
-        './assets/images/local.jpg',
+        './assets/images/local.jpeg',
         './assets/images/acomodacao.jpeg',
-        'https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80',
+        './assets/images/compras.jpeg',
         './assets/images/restaurantes.jpg',
         './assets/images/ponto_turistico.jpeg',
-        './assets/images/saude.jpg',
-        './assets/images/local.jpg'
+        './assets/images/saude.webp',
+        './assets/images/local.jpeg'
     ],
 
     // Menu principal
@@ -27,42 +27,53 @@ const DATA = {
         checkin: {
             icon: 'fa-map-location-dot',
             titleKey: 'panel0Title',
-            subTabs: [
-                { id: 'como-chegar', icon: 'fa-map-pin', key: 'sub0_0' },
-                { id: 'informacoes', icon: 'fa-key', key: 'sub0_1' }
-            ],
+            subTabs: [],
             content: {
-                'como-chegar': [
+                'default': [
                     {
                         type: 'card',
                         icon: 'fa-location-dot',
                         translationKey: 'panel0AddrTitle',
                         descKey: 'panel0AddrDesc',
-                        tagKey: 'panel0Tag'
+                        tagKey: 'panel0Tag',
+                        map: 'https://www.google.com/maps/?q=Av.+Ramos+Ferreira,+1031+-+Centro,+Manaus+-+AM,+69020-030'
                     },
-                    {
-                        type: 'map',
-                        src: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3983.8961726053357!2d-60.0247656!3d-3.1234907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x926c0564e859d5e5%3A0xbfd66dee9b3d8704!2sAv.%20Ramos%20Ferreira%2C%201031%20-%20Centro%2C%20Manaus%20-%20AM%2C%2069020-030!5e0!3m2!1spt-BR!2sbr!4v1710000000000'
-                    }
-                ],
-                'informacoes': [
                     {
                         type: 'card',
                         icon: 'fa-clock',
                         translationKey: 'checkinInfoTitle',
                         descKey: 'checkinInfoDesc',
-                        tagKey: 'checkinInfoTag'
+                        tagKey: 'checkinInfoTag',
+                        whatsapp: {
+                            urls: {
+                                pt: 'https://wa.me/5592982308520?text=Ol%C3%A1!%20Gostaria%20de%20informar%20meu%20hor%C3%A1rio%20de%20check-in%20e%20solicitar%20as%20senhas%20de%20acesso.',
+                                en: 'https://wa.me/5592982308520?text=Hello!%20I%27d%20like%20to%20inform%20my%20check-in%20time%20and%20request%20the%20access%20passwords.',
+                                es: 'https://wa.me/5592982308520?text=%C2%A1Hola!%20Quiero%20informar%20mi%20horario%20de%20check-in%20y%20solicitar%20las%20contrase%C3%B1as%20de%20acceso.'
+                            },
+                            labelKey: 'checkinBtnLabel',
+                            id: 'checkinBtn'
+                        }
                     },
                     {
-                        type: 'whatsapp',
-                        url: 'https://wa.me/5592982308520?text=Olá!%20Gostaria%20de%20informar%20meu%20horário%20de%20check-in%20e%20solicitar%20as%20senhas%20de%20acesso%20🔑',
-                        labelKey: 'checkinBtnLabel',
-                        id: 'checkinBtn'
+                        type: 'transport',
+                        icon: 'fa-car-side',
+                        titleKey: 'transportTitle',
+                        descKey: 'transportDesc',
+                        tags: ['Mais seguro', 'Sem estresse', 'Valor fixo R$ 50', 'Consulte outros valores'],
+                        tagsKey: 'transportTag',
+                        whatsapp: {
+                            urls: {
+                                pt: 'https://wa.me/559294864196?text=Ol%C3%A1!%20Vim%20pelo%20Airbnb%20do%20Salem%20e%20gostaria%20de%20um%20transfer%20com%20o%20Manasses.',
+                                en: 'https://wa.me/559294864196?text=Hello!%20I%20came%20from%20Salem%27s%20Airbnb%20and%20I%27d%20like%20a%20transfer%20with%20Manasses.',
+                                es: 'https://wa.me/559294864196?text=%C2%A1Hola!%20Vengo%20del%20Airbnb%20de%20Salem%20y%20quiero%20un%20transfer%20con%20Manasses.'
+                            },
+                            labelKey: 'transportBtnLabel',
+                            id: 'transportBtn'
+                        }
                     }
                 ]
             }
         },
-
         casa: {
             icon: 'fa-house-user',
             titleKey: 'panel1Title',
@@ -70,10 +81,10 @@ const DATA = {
                 { id: 'wifi', icon: 'fa-wifi', key: 'sub1_0' },
                 { id: 'lavanderia', icon: 'fa-shirt', key: 'sub1_1' },
                 { id: 'vinhos', icon: 'fa-wine-glass-empty', key: 'sub1_2' },
-                { id: 'clima', icon: 'fa-snowflake', key: 'sub1_3' },
                 { id: 'patio', icon: 'fa-tree', key: 'sub1_4' },
-                { id: 'mimos', icon: 'fa-gift', key: 'sub1_5' },
                 { id: 'estacionamento', icon: 'fa-car', key: 'sub1_6' },
+                { id: 'clima', icon: 'fa-snowflake', key: 'sub1_3' },
+                { id: 'mimos', icon: 'fa-gift', key: 'sub1_5' },
                 { id: 'plantas', icon: 'fa-leaf', key: 'sub1_7' }
             ],
             content: {
@@ -107,7 +118,11 @@ const DATA = {
                     },
                     {
                         type: 'whatsapp',
-                        url: 'https://wa.me/5592982308520?text=Olá!%20Gostaria%20de%20solicitar%20a%20lavanderia%20🧺',
+                        urls: {
+                            pt: 'https://wa.me/5592982308520?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20a%20lavanderia.',
+                            en: 'https://wa.me/5592982308520?text=Hello!%20I%27d%20like%20to%20request%20the%20laundry%20service.',
+                            es: 'https://wa.me/5592982308520?text=%C2%A1Hola!%20Quiero%20solicitar%20el%20servicio%20de%20lavander%C3%ADa.'
+                        },
                         labelKey: 'lavanderiaBtn',
                         id: 'lavanderiaBtn'
                     }
@@ -222,6 +237,13 @@ const DATA = {
                         translationKey: 'shoppingTitle',
                         descKey: 'shoppingDesc',
                         map: 'https://maps.google.com/?q=Manauara+Shopping+Av.+M%C3%A1rio+Ypiranga,+1300+-+Adrian%C3%B3polis,+Manaus+-+AM,+69053-165'
+                    },
+                    {
+                        type: 'card',
+                        icon: 'fa-gift',
+                        translationKey: 'amazonasShoppingTitle',
+                        descKey: 'amazonasShoppingDesc',
+                        map: 'https://maps.google.com/?q=Amazonas+Shopping+Av.+Djalma+Batista,+1013+-+Parque+10+de+Novembro,+Manaus+-+AM,+69050-010'
                     }
                 ]
             }
@@ -356,6 +378,23 @@ const DATA = {
             content: {
                 'default': [
                     {
+                        type: 'transport',
+                        icon: 'fa-ticket',
+                        titleKey: 'tourPackagesTitle',
+                        descKey: 'tourPackagesDesc',
+                        tags: ['Indicação de passeio', 'Valor a combinar'],
+                        tagsKey: 'tourPackagesTag',
+                        whatsapp: {
+                        urls: {
+                            pt: 'https://wa.me/559288418286?text=Ol%C3%A1!%20Vim%20pelo%20Airbnb%20do%20Salem%20e%20gostaria%20de%20uma%20indica%C3%A7%C3%A3o%20de%20passeio%20tur%C3%ADstico.',
+                            en: 'https://wa.me/559288418286?text=Hello!%20I%20came%20from%20Salem%27s%20Airbnb%20and%20I%27d%20like%20a%20tour%20recommendation.',
+                            es: 'https://wa.me/559288418286?text=%C2%A1Hola!%20Vengo%20del%20Airbnb%20de%20Salem%20y%20quiero%20una%20indicaci%C3%B3n%20de%20paseo%20tur%C3%ADstico.'
+                        },
+                            labelKey: 'tourPackagesBtnLabel',
+                            id: 'tourPackagesBtn'
+                        }
+                    },
+                    {
                         type: 'card',
                         icon: 'fa-theater-masks',
                         translationKey: 'tur1Title',
@@ -460,10 +499,13 @@ const DATA = {
                     },
                     {
                         type: 'whatsapp',
-                        url: '#',
-                        labelKey: 'checkoutBtnLabel',
                         id: 'checkoutBtn',
-                        full: true
+                        labelKey: 'checkoutBtnLabel',
+                        urls: {
+                            pt: 'https://wa.me/5592982308520?text=Ol%C3%A1!%20Gostaria%20de%20avisar%20meu%20hor%C3%A1rio%20de%20check-out.',
+                            en: 'https://wa.me/5592982308520?text=Hello!%20I%27d%20like%20to%20let%20you%20know%20my%20check-out%20time.',
+                            es: 'https://wa.me/5592982308520?text=%C2%A1Hola!%20Quiero%20avisar%20mi%20horario%20de%20check-out.'
+                        }
                     }
                 ]
             }

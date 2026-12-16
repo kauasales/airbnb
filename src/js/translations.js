@@ -23,8 +23,15 @@ const translations = {
         sub0_1: "Informações",
         checkinInfoTitle: "Informações de check-in",
         checkinInfoDesc: "Informe seu horário de chegada e solicite as senhas de acesso ao Airbnb.",
-        checkinInfoTag: "🔑 Senhas fornecidas via WhatsApp",
+        checkinInfoTag: "Senhas fornecidas via WhatsApp",
         checkinBtnLabel: "Informar horário e solicitar senhas",
+        transportTitle: "Transfer Aeroporto → Airbnb",
+        transportDesc: "O motorista Manasses te leva até a porta, com bagagem e tudo.",
+        transportTag1: "Mais seguro",
+        transportTag2: "Sem estresse",
+        transportTag3: "Valor fixo R$ 50",
+        transportTag4: "Consulte outros valores",
+        transportBtnLabel: "Falar com Manasses no WhatsApp",
         
         // Panel 1 - Acomodação
         panel1Title: "Acomodação",
@@ -86,22 +93,22 @@ const translations = {
         sub2_1: "Shopping",
         
         mercado1Title: "Carrefour",
-        mercado1Desc: "Ao lado do Manauara Shopping. Ampla variedade de produtos e marcas.",
         mercado1Map: "Ver no mapa",
         mercado1Tag: "⭐ Sugestão do Salem",
         
         mercado2Title: "Supermercado Veneza",
-        mercado2Desc: "Produtos variados e de boa qualidade. Próximo à acomodação.",
         mercado2Map: "Ver no mapa",
         
         mercado3Title: "Supermercados DB",
-        mercado3Desc: "Ampla variedade de marcas e produtos. A melhor opção para compras completas.",
         mercado3Map: "Ver no mapa",
         
         shoppingTitle: "Manauara Shopping",
-        shoppingDesc: "Maior shopping de Manaus com ampla variedade de lojas, praça de alimentação completa e cinema.",
         shoppingMap: "Ver no mapa",
         
+        amazonasShoppingTitle: "Amazonas Shopping",
+        amazonasShoppingDesc: "Shopping com lojas variadas, praça de alimentação e cinema.",
+        amazonasShoppingMap: "Ver no mapa",
+
         // Panel 3 - Restaurantes
         panel3Title: "Restaurantes",
         sub3_0: "Restaurantes e Cafés",
@@ -147,29 +154,34 @@ const translations = {
         // Panel 4 - Turismo
         panel4Title: "Pontos Turísticos",
         tur1Title: "Teatro Amazonas",
-        tur1Desc: "O cartão-postal mais famoso de Manaus. Arquitetura suntuosa da época da borracha, com cúpula colorida e materiais importados da Europa.",
+        tur1Desc: "O cartão-postal mais famoso de Manaus.",
         tur1Map: "Ver no mapa",
         tur2Title: "Palácio Rio Negro",
-        tur2Desc: "Antiga sede do governo e residência oficial. Hoje é um centro cultural com arquitetura imponente e belos jardins.",
+        tur2Desc: "Antiga sede do governo, hoje centro cultural.",
         tur2Map: "Ver no mapa",
         tur3Title: "Mercado Adolpho Lisboa",
-        tur3Desc: "Mercado histórico com estrutura de ferro fundido importada da Europa. Perfeito para comprar artesanato regional e frutas típicas.",
+        tur3Desc: "Mercado histórico com estrutura de ferro importada.",
         tur3Map: "Ver no mapa",
         tur4Title: "MUSA - Museu da Amazônia",
-        tur4Desc: "Museu ao ar livre que oferece uma experiência imersiva na floresta amazônica, com mirante de 42 metros e trilhas.",
+        tur4Desc: "Museu ao ar livre na floresta amazônica.",
         tur4Map: "Ver no mapa",
         tur5Title: "Palácio da Justiça",
-        tur5Desc: "Construção histórica com arquitetura neoclássica e belos vitrais. Abriga exposições culturais e conta a história política do Amazonas.",
+        tur5Desc: "Prédio histórico com arquitetura neoclássica.",
         tur5Map: "Ver no mapa",
         tur6Title: "Mirante Lúcia Almeida",
-        tur6Desc: "Um dos melhores pontos para vista panorâmica de Manaus. Localizado no centro da cidade, oferece uma visão privilegiada do entorno.",
+        tur6Desc: "Vista panorâmica privilegiada de Manaus.",
         tur6Map: "Ver no mapa",
         tur7Title: "INPA - Instituto Nacional de Pesquisas da Amazônia",
-        tur7Desc: "Centro de pesquisa científica dedicado ao estudo da Amazônia. Possui jardim botânico, aquário e museu com exposições sobre a biodiversidade.",
+        tur7Desc: "Centro de pesquisa científica da Amazônia.",
         tur7Map: "Ver no mapa",
         tur8Title: "Manauara Shopping",
-        tur8Desc: "Maior shopping de Manaus com ampla variedade de lojas, praça de alimentação completa e cinema. Ideal para compras e lazer.",
+        tur8Desc: "Maior shopping de Manaus, com lojas e cinema.",
         tur8Map: "Ver no mapa",
+        tourPackagesTitle: "Informações de passeios turísticos",
+        tourPackagesDesc: "Fale com a Viviane — ela te ajuda a escolher os melhores passeios para o seu roteiro.",
+        tourPackagesTag1: "Indicação de passeios",
+        tourPackagesTag2: "Valor a combinar",
+        tourPackagesBtnLabel: "Falar com a Viviane no WhatsApp",
         
         // Panel 5 - Saúde
         panel5Title: "Saúde",
@@ -215,8 +227,15 @@ const translations = {
         sub0_1: "Information",
         checkinInfoTitle: "Check in Information",
         checkinInfoDesc: "Inform your arrival time and request the Airbnb access passwords.",
-        checkinInfoTag: "🔑 Passwords provided via WhatsApp",
+        checkinInfoTag: "Passwords provided via WhatsApp",
         checkinBtnLabel: "Inform time and request passwords",
+        transportTitle: "Airport → Airbnb transfer",
+        transportDesc: "Driver Manasses takes you straight to the door, luggage and all.",
+        transportTag1: "Safer",
+        transportTag2: "Stress-free",
+        transportTag3: "Flat rate R$ 50",
+        transportTag4: "Ask about other fares",
+        transportBtnLabel: "Talk to Manasses on WhatsApp",
         
         // Panel 1 - Accommodation
         panel1Title: "Accommodation",
@@ -293,6 +312,10 @@ const translations = {
         shoppingTitle: "Manauara Shopping",
         shoppingDesc: "Manaus' largest shopping mall with a wide variety of stores, complete food court, and cinema.",
         shoppingMap: "View on map",
+
+        amazonasShoppingTitle: "Amazonas Shopping",
+        amazonasShoppingDesc: "Mall with varied stores, food court and cinema.",
+        amazonasShoppingMap: "View on map",
         
         // Panel 3 - Restaurants
         panel3Title: "Restaurants",
@@ -362,6 +385,11 @@ const translations = {
         tur8Title: "Manauara Shopping",
         tur8Desc: "Manaus' largest shopping mall with a wide variety of stores, complete food court, and cinema. Ideal for shopping and leisure.",
         tur8Map: "View on map",
+        tourPackagesTitle: "Tour information",
+        tourPackagesDesc: "Talk to Viviane — she'll help you pick the best tours for your itinerary.",
+        tourPackagesTag1: "Tour recommendations",
+        tourPackagesTag2: "Fare to be agreed",
+        tourPackagesBtnLabel: "Talk to Viviane on WhatsApp",
         
         // Panel 5 - Health
         panel5Title: "Health",
@@ -407,8 +435,15 @@ const translations = {
         sub0_1: "Información",
         checkinInfoTitle: "Información de check-in",
         checkinInfoDesc: "Informa tu hora de llegada y solicita las contraseñas de acceso al Airbnb.",
-        checkinInfoTag: "🔑 Contraseñas proporcionadas vía WhatsApp",
+        checkinInfoTag: "Contraseñas proporcionadas vía WhatsApp",
         checkinBtnLabel: "Informar hora y solicitar contraseñas",
+        transportTitle: "Transfer Aeropuerto → Airbnb",
+        transportDesc: "El conductor Manasses te lleva directo a la puerta, con equipaje y todo.",
+        transportTag1: "Más seguro",
+        transportTag2: "Sin estrés",
+        transportTag3: "Tarifa fija R$ 50",
+        transportTag4: "Consulta otras tarifas",
+        transportBtnLabel: "Hablar con Manasses por WhatsApp",
         
         // Panel 1 - Alojamiento
         panel1Title: "Alojamiento",
@@ -485,6 +520,10 @@ const translations = {
         shoppingTitle: "Manauara Shopping",
         shoppingDesc: "El centro comercial más grande de Manaus con amplia variedad de tiendas, plazoleta de comidas completa y cine.",
         shoppingMap: "Ver en el mapa",
+
+        amazonasShoppingTitle: "Amazonas Shopping",
+        amazonasShoppingDesc: "Centro comercial con tiendas variadas, plazoleta de comidas y cine.",
+        amazonasShoppingMap: "Ver en el mapa",
         
         // Panel 3 - Restaurantes
         panel3Title: "Restaurantes",
@@ -554,6 +593,11 @@ const translations = {
         tur8Title: "Manauara Shopping",
         tur8Desc: "El centro comercial más grande de Manaus con amplia variedad de tiendas, plazoleta de comidas completa y cine. Ideal para compras y ocio.",
         tur8Map: "Ver en el mapa",
+        tourPackagesTitle: "Información de paseos turísticos",
+        tourPackagesDesc: "Habla con Viviane — ella te ayuda a elegir los mejores paseos para tu ruta.",
+        tourPackagesTag1: "Indicación de paseos",
+        tourPackagesTag2: "Tarifa a convenir",
+        tourPackagesBtnLabel: "Hablar con Viviane por WhatsApp",
         
         // Panel 5 - Salud
         panel5Title: "Salud",
