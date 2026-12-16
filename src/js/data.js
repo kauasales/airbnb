@@ -463,7 +463,6 @@ const DATA = {
                         url: '#',
                         labelKey: 'checkoutBtnLabel',
                         id: 'checkoutBtn',
-                        full: true
                     }
                 ]
             }
