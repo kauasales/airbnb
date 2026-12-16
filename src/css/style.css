@@ -259,15 +259,16 @@ header h1 {
     font-size: 0.8rem;
 }
 
-.sub-tab-btn.active {
-    background: rgba(245, 176, 66, 0.15);
-    border-color: #f5b042;
-    color: #f5b042;
-}
 
 .sub-tab-btn:hover {
     background: rgba(255, 255, 255, 0.08);
     color: #fff;
+}
+
+.sub-tab-btn.active {
+    background: rgba(245, 176, 66, 0.15);
+    border-color: #f5b042;
+    color: #f5b042;
 }
 
 .sub-panel-content {
@@ -304,6 +305,30 @@ header h1 {
     color: #f5b042;
 }
 
+.visual-card .card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.visual-card .card-head .card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.visual-card .card-head h4 {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    line-height: 1.2;
+}
+
 .visual-card h4 {
     font-size: 0.95rem;
     font-weight: 700;
@@ -316,20 +341,6 @@ header h1 {
     color: rgba(255, 255, 255, 0.55);
     line-height: 1.5;
     font-weight: 300;
-}
-
-.visual-card .tag {
-    display: inline-block;
-    margin-top: 8px;
-    background: rgba(245, 176, 66, 0.12);
-    color: #f5b042;
-    font-size: 0.6rem;
-    font-weight: 600;
-    padding: 3px 12px;
-    margin-right: 5px;
-    border-radius: 20px;
-    letter-spacing: 0.3px;
-    align-content: center;
 }
 
 .card-actions {
@@ -385,6 +396,21 @@ header h1 {
 .btn-whatsapp:hover {
     transform: scale(1.03);
     box-shadow: 0 12px 35px rgba(37, 211, 102, 0.3);
+}
+
+/* ===== TAG (global — mesmo visual do .visual-card .tag) ===== */
+.tag {
+    display: inline-block;
+    margin-top: 8px;
+    background: rgba(245, 176, 66, 0.12);
+    color: #f5b042;
+    font-size: 0.6rem;
+    font-weight: 600;
+    padding: 3px 12px;
+    margin-right: 5px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+    align-content: center;
 }
 
 /* ===== WI-FI NETWORKS ===== */
@@ -553,7 +579,7 @@ header h1 {
 
 /* ===== SCROLL PERSONALIZADO ===== */
 .panel-scroll {
-    max-height: 420px;
+    max-height: 70vh;
     overflow-y: auto;
     padding-right: 4px;
 }
@@ -575,6 +601,80 @@ header h1 {
 .lang-menu {
     position: relative;
     z-index: 20;
+}
+
+/* ===== BLOCO DE TRANSPORTE / RECOMENDAÇÃO ===== */
+.transport-card {
+    margin-top: 14px;
+    padding: 18px 20px;
+    border-radius: 20px;
+    background: rgba(179, 141, 79, 0.171);
+    border: 1px solid rgba(245, 176, 66, 0.35);
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.transport-card::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, rgba(245, 176, 66, 0.18), transparent 70%);
+    pointer-events: none;
+}
+
+.transport-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.transport-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(245, 176, 66, 0.15);
+    color: #f5b042;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.transport-titles h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+    margin-bottom: 4px;
+}
+
+.transport-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.5;
+    font-weight: 300;
+}
+
+.transport-card .btn-whatsapp {
+    margin-top: 12px;
+}
+
+.visual-card .btn-whatsapp {
+    margin-top: 12px;
+}
+
+.transport-obs {
+    margin-top: 12px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.45);
+    font-style: italic;
+    line-height: 1.4;
 }
 
 /* Trigger (herda o visual do antigo #langToggle) */

@@ -116,6 +116,9 @@ function renderContent(items) {
             case 'highlight':
                 html += renderHighlight(item);
                 break;
+            case 'transport':             
+                html += renderTransport(item);
+                break;
         }
     });
     return html;
@@ -124,18 +127,24 @@ function renderContent(items) {
 // Renderiza card
 function renderCard(item) {
     let html = `<div class="visual-card">`;
-    
-    if (item.icon) {
-        html += `<span class="card-icon"><i class="fa-solid ${item.icon}"></i></span>`;
-    }
-    
+
     // Título com tradução
     let title = item.title || '';
     if (item.translationKey) {
         title = getTranslation(item.translationKey) || title;
     }
-    html += `<h4>${title}</h4>`;
-    
+
+    if (item.icon) {
+        html += `
+            <div class="card-head">
+                <span class="card-icon"><i class="fa-solid ${item.icon}"></i></span>
+                <h4>${title}</h4>
+            </div>
+        `;
+    } else {
+        html += `<h4>${title}</h4>`;
+    }
+
     // Descrição com tradução
     let description = item.description || '';
     if (item.descKey) {
@@ -208,6 +217,11 @@ function renderCard(item) {
         });
     }
 
+    // WhatsApp dentro do card
+    if (item.whatsapp) {
+        html += renderWhatsApp(item.whatsapp);
+    }
+
     // Botão mapa
     if (item.map) {
         const mapLabel = getTranslation('verNoMapa') || 'Ver no mapa';
@@ -242,10 +256,54 @@ function renderMap(item) {
 // Renderiza WhatsApp
 function renderWhatsApp(item) {
     const label = getTranslation(item.labelKey) || item.label || 'WhatsApp';
+
+    let url = item.url || '#';
+    if (item.urls && item.urls[currentLang]) {
+        url = item.urls[currentLang];
+    }
+
     return `
-        <a href="${item.url}" target="_blank" class="btn-whatsapp" id="${item.id || ''}">
+        <a href="${url}" target="_blank" class="btn-whatsapp" id="${item.id || ''}">
             <i class="fa-brands fa-whatsapp"></i> <span>${label}</span>
         </a>
+    `;
+}
+
+// Renderiza bloco de transporte / recomendação
+function renderTransport(item) {
+    const title = getTranslation(item.titleKey) || '';
+    const desc  = getTranslation(item.descKey) || '';
+    const obs   = item.obsKey ? (getTranslation(item.obsKey) || '') : '';
+
+    // Tags (suporta tag única ou array)
+    let tagsHtml = '';
+    if (item.tags) {
+        item.tags.forEach((tag, idx) => {
+            const tagKey = item.tagsKey ? `${item.tagsKey}${idx + 1}` : null;
+            const tagText = tagKey ? (getTranslation(tagKey) || tag) : tag;
+            tagsHtml += `<span class="tag">${tagText}</span>`;
+        });
+    } else if (item.tag) {
+        tagsHtml = `<span class="tag">${getTranslation(item.tagKey) || item.tag}</span>`;
+    }
+
+    return `
+        <div class="transport-card">
+            <div class="transport-head">
+                <span class="transport-icon"><i class="fa-solid ${item.icon || 'fa-car-side'}"></i></span>
+                <div class="transport-titles">
+                    <h4>${title}</h4>
+                </div>
+            </div>
+
+            <p class="transport-desc">${desc}</p>
+
+            ${tagsHtml ? `<div class="transport-tags">${tagsHtml}</div>` : ''}
+
+            ${renderWhatsApp(item.whatsapp)}
+
+            ${obs ? `<p class="transport-obs"><i class="fa-regular fa-circle-check"></i> <span>${obs}</span></p>` : ''}
+        </div>
     `;
 }
 
@@ -400,29 +458,6 @@ function copyPassword(password) {
         alert('Copie manualmente: ' + password);
     });
 }
-
-// ===== CHECKOUT COM PROMPT =====
-document.addEventListener('click', function(e) {
-    const btn = e.target.closest('#checkoutBtn');
-    if (!btn) return;
-    
-    e.preventDefault();
-    const messages = {
-        pt: "Que horas você pretende fazer o check-out? (Ex: 09:30)",
-        en: "What time do you plan to check out? (Ex: 09:30)",
-        es: "¿A qué hora piensas hacer el check-out? (Ej: 09:30)"
-    };
-    const horario = prompt(messages[currentLang] || messages.pt);
-    if (horario) {
-        const msgs = {
-            pt: `Olá! Meu check-out está planejado para às ${horario}. 🔑`,
-            en: `Hello! My check-out is scheduled for ${horario}. 🔑`,
-            es: `¡Hola! Mi check-out está planeado para las ${horario}. 🔑`
-        };
-        const msg = encodeURIComponent(msgs[currentLang] || msgs.pt);
-        window.open(`https://wa.me/5592982308520?text=${msg}`, '_blank');
-    }
-});
 
 // ===== SWIPE GESTURE =====
 let touchstartX = 0;
